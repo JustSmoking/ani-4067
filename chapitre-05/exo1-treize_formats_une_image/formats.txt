@@ -1,0 +1,5 @@
+png : 352,249  octets, 540 x 960
+HDH : 6,236,473 octets, 540 x 960
+ppm : 1,555,215 octets, 540 x 960
+gif : 133,155 octets, 540 x 960
+qoi : 454,521 octets, 540 x 960

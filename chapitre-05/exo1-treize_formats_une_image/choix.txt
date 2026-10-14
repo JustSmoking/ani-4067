@@ -1,0 +1,7 @@
+Mon format pour un mur :
+JPEG
+
+Pourquoi :
+Il réduit fortement le poids du fichier. Même si ce format compressé avec perte détruit de l'information (baisse de qualité des pixels), sur une texture rugueuse comme du béton, cette perte ne se voit pas. C'est le compromis idéal pour ne pas surcharger la mémoire du moteur 3D.
+Ce qui m'a surpris :
+Toutes les images ont la même dimension de 540 x 960, mais des tailles sur le disque très différentes. Les fichiers HDR, EXR et BMP sont volumineux, et le fichier EXR est de très loin le plus lourd de tous.
