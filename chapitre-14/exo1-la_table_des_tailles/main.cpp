@@ -23,7 +23,7 @@ int main()
     std::cin >> N;
     float D = (1.0f * L)/ C;
     info temp;
-    if (N = 0)
+    if (N == 0)
     {
         std::cout << "LISIBLE " << c << " SUR " << N;
     }else
