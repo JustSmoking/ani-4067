@@ -25,7 +25,7 @@ int main()
     info temp;
     if (N == 0)
     {
-        std::cout << "LISIBLE " << c << " SUR " << N;
+        std::cout << "LISIBLE " << c << " SUR " << N << std::endl;
     }else
     {
         for(int i = 0; i < N ; i++)
@@ -47,7 +47,6 @@ int main()
             temp.p = p;
             temp.m = 2.0 * temp.d * std::tan(((20.0 / D) * PI / 180.0) / 2.0);
             stock.push_back(temp);
-            
         }
 
         for (info _i : stock)
@@ -55,7 +54,6 @@ int main()
             std::cout << _i.h << " " << _i.d << " " << std::fixed << std::setprecision(1) << _i.p << " " << _i.verdict << " " << std::ceil(_i.m) << std::endl;
         }
         
-        std::cout << "LISIBLES " << c << " SUR " << N; 
+        std::cout << "LISIBLES " << c << " SUR " << N;
     }
-    
 }
