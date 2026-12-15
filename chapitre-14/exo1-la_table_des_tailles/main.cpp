@@ -9,7 +9,7 @@ typedef struct info
     unsigned int h;
     unsigned int d;
     std::string verdict;
-    unsigned int m;
+    double m;
     double p;
 }info;
 
@@ -21,7 +21,7 @@ int main()
     int c = 0;
     std::cin >> L >> C;
     std::cin >> N;
-    float D = (1.0f * L)/ C;
+    double D = (1.0f * L)/ C;
     info temp;
     if (N == 0)
     {
@@ -36,7 +36,7 @@ int main()
             {
                 temp.verdict = "ILLISIBLE";
             }
-            else if(p > 12 && p < 20)
+            else if(p >= 12 && p < 20)
             {
                 temp.verdict = "PENIBLE";
             }else
@@ -51,7 +51,7 @@ int main()
 
         for (info _i : stock)
         {
-            std::cout << _i.h << " " << _i.d << " " << std::fixed << std::setprecision(1) << _i.p << " " << _i.verdict << " " << std::ceil(_i.m) << std::endl;
+            std::cout << _i.h << " " << _i.d << " " << std::fixed << std::setprecision(1) << _i.p << " " << _i.verdict << " " << static_cast<unsigned int>(std::ceil(_i.m)) << std::endl;
         }
         
         std::cout << "LISIBLES " << c << " SUR " << N;
