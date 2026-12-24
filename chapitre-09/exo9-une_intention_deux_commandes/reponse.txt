@@ -1,0 +1,8 @@
+What changes:
+When moving from the mouse/keyboard simulator to a real headset, the only part of the program that changes is the mapping table that associates each action usage (SELECT, GRAB, MENU, etc.) with a physical control. In correspondance.cpp, this is strictly the input table (the U pairs of USAGE COMMANDE) loaded for each run. The action declarations, the press detection loop, and the application logic remain completely unchanged.
+
+No button name:
+Outside the mapping table read from standard input, correspondance.cpp contains no physical button or key names anywhere in its source code (no SOURIS_G, SOURIS_D, ESPACE, E, or TAB). The program only stores abstract action names paired with usage strings, looks up each usage in the active table to obtain whatever control identifier was bound to it, and checks whether that control is present in the frame's held set to compute pressed and rising-edge events (pressed && !prevPressed).
+
+The inactive action:
+In both tables, the action saisir_g uses GRAB_LEFT, which is missing from the table mappings. Because no physical control is associated with GRAB_LEFT, the lookup fails on every frame: saisir_g always evaluates to pressed = false, never triggers a rising edge, and would silently return nothing (always unpressed) for the entire session. Explicitly logging INACTIVE saisir_g at table load time is necessary so the developer knows this action can never fire with the current binding.

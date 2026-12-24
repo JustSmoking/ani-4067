@@ -1,0 +1,8 @@
+World offset or head:
+Moving the player with the stick is done by accumulating a separate world/play-space offset (X, Z) relative to the room while leaving the headset's tracked head pose completely untouched. The final camera position in the world is obtained by adding that offset to the raw pose provided by the headset. By contrast, writing directly into the head pose mixes locomotion into the sensor measurement instead of keeping player navigation and physical head tracking separated.
+
+What the head would break:
+If you wrote the stick movement into the head pose, you would overwrite and fight the headset's tracking on every frame. Frame-to-frame pose prediction (and reprojection/timewarp) relies on the real physical velocity and trajectory of the head; injecting artificial jumps into the head pose makes prediction overshoot or jitter, causing discomfort and visual drift. It also breaks the consistency between the head, hand poses, and the room's tracking origin.
+
+The diagonals:
+When two perpendicular arrow keys are held at the same time (for example F_HAUT and F_DROITE, giving x = 1 and y = 1), the movement vector has length sqrt(1^2 + 1^2) * v = sqrt(2) * v, which is approximately 1.414 * v (about 41.4% faster than moving straight along one axis). In this run, frame 2 produces this diagonal step (DIAGONALES 1). To avoid it, normalize the stick vector (x, y) whenever its Euclidean length is greater than 1 (divide x and y by sqrt(x^2 + y^2)) before scaling by the step speed v.

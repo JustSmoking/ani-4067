@@ -1,0 +1,8 @@
+The distance:
+Between the right palm offset (180, -300, -250) and the right aim offset (180, -250, -400), the difference vector is (0, 50, -150) mm. Its Euclidean norm is sqrt(0^2 + 50^2 + (-150)^2) = sqrt(25000) = 158.11 mm, which rounds to 158 mm (reported as ECART 158 in resultat.txt). This distance is constant for all head poses because both offsets undergo the same rigid rotation and translation with the head.
+
+The angle:
+In this simulator, the angle between the palm forward direction and the aim forward direction is 0 degrees. Both poses keep the exact same orientation as the upright head (only rotated by the head yaw k in quarter turns, with no pitch or tilt applied between grip and aim). On a real headset, this angle would not be 0 degrees: physical VR controllers are held at a different pitch than the aiming ray, so the grip (palm) pose and the aim pose differ by a non-zero ergonomic angle that depends on the controller model and interaction profile.
+
+To point:
+To point, you must use the aim pose (VISEE), not the palm pose (PAUME). In resultat.txt, the two poses do not reach the same objects because the aim sits 150 mm further forward and 50 mm higher than the palm. For example, on head 1, SAISIE PAUME returns object 1 at (200, 1380, -230) while SAISIE VISEE returns object 2 at (180, 1450, -480); on head 3, both reach object 4 but at very different distances (squared distance 2900 from the palm vs 12900 from the aim). Using the palm pose for pointing shifts the ray origin back and down, causing crooked or misaligned selection.
