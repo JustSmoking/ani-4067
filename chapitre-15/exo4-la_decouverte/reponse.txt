@@ -1,0 +1,8 @@
+Le silence :
+Sur le réseau local, un hôte débranché, planté ou hors de portée n'envoie aucun message d'au revoir : il cesse simplement d'émettre. On ne peut donc pas attendre un message de départ qui n'arrivera jamais. La seule façon fiable de détecter sa disparition est de mesurer l'âge de sa dernière balise reçue (t - derniere) et de le retirer dès que ce silence dépasse strictement le délai T.
+
+Le délai :
+B02 a émis sa dernière balise à 1400 ms et n'a été retiré qu'à l'événement de 4500 ms (4500 PARTI 10.0.0.9 B02), soit 3100 ms après sa dernière balise, ce qui est 100 ms de plus que T = 3000 ms. À la liste de 4400 ms, son âge valait exactement 3000 ms : comme le retrait exige un âge strictement supérieur à T, il était encore affiché. De plus, sans horloge continue, un départ n'est constaté qu'au passage de l'événement suivant dépassant le seuil (ici 4500 ms).
+
+Le diagnostic :
+Si aucun hôte n'apparaît dans la liste, j'essaie d'abord une connexion par adresse IP directe vers l'hôte (et je vérifie la connectivité réseau / le pare-feu sur le même sous-réseau) avant de soupçonner le code de l'application. Si l'adresse directe échoue aussi, le problème vient du réseau (multicast/broadcast bloqué, pare-feu, sous-réseau différent) ; si l'adresse directe fonctionne alors que la découverte reste vide, c'est le code de découverte ou la diffusion des balises qu'il faut inspecter.

@@ -1,0 +1,8 @@
+Avec la borne :
+Pendant la coupure (dernier paquet à 50 ms en x = 60 mm, vitesse 1,2 mm/ms), le partenaire voit d'abord la personne continuer d'avancer jusqu'à 150 ms (soit 100 ms de silence, la borne B), où elle atteint 180 mm. De 150 ms à 1000 ms inclus (silence inférieur ou égal à D = 1000 ms), elle reste figée à 180 mm, bien à l'intérieur de la salle (DEHORS AVEC 0). À partir de 1100 ms (silence de 1050 ms > D), elle n'est plus affichée (ABSENT) jusqu'à 2000 ms.
+
+Sans la borne :
+Sans borne, le partenaire voit la personne continuer de glisser indéfiniment en ligne droite à 1,2 mm/ms : 120 mm à 100 ms, 240 mm à 200 ms, 480 mm à 400 ms, 1200 mm à 1000 ms, puis 1920 mm à 1600 ms. La sortie théorique de la salle (|x| > 2000 mm) a lieu dès que 60 + 1,2 × (u - 50) > 2000, soit au-delà de u ≈ 1666,67 ms ; dans la sortie, elle passe DEHORS à 1700 ms (2040 mm) puis reste dehors à 2000 ms (2400 mm), donnant DEHORS SANS 2.
+
+Plausible :
+Une tête qui s'arrête brièvement à 180 mm après 100 ms reste plausible : un humain s'immobilise souvent, ne traverse pas les murs et conserve une cohérence spatiale avec la scène. À l'inverse, une personne qui glisse indéfiniment à travers les parois est immédiatement irréaliste et perturbe la présence. Enfin, si le silence se prolonge au-delà du délai D (1000 ms), rien ne garantit plus que la personne soit réellement là : il vaut mieux la retirer (ABSENT) que d'afficher un avatar fantôme figé dans la salle.

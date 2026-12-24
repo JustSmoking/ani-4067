@@ -1,0 +1,8 @@
+La course :
+Les deux personnes envoient PRENDRE au même instant t = 0, mais c'est la personne 1 qui obtient l'objet (5 1 PRENDRE ACCORDE) tandis que la personne 2 est refusée (30 2 PRENDRE REFUSE). Ce n'est pas la rapidité d'appui qui a décidé, mais la latence réseau : le message de la personne 1 (5 ms) arrive chez l'hôte 25 ms avant celui de la personne 2 (30 ms).
+
+L'arbitre :
+Si chaque client décidait seul dès sa saisie sans attendre l'hôte, les deux personnes verraient chacune l'objet dans leur propre main en même temps à t = 0. Il y aurait alors deux propriétaires simultanés, des états divergents entre les deux casques, et l'objet finirait par se téléporter ou se dédoubler à l'arrivée des messages contradictoires.
+
+L'injustice :
+La personne 1 envoie PRENDRE à 200 ms au moment même où la personne 2 envoie LACHER, mais le message de la personne 1 n'a que 5 ms de latence : il arrive chez l'hôte à 205 ms, alors que le LACHER de la personne 2 (30 ms de latence) est encore en route et n'arrive qu'à 230 ms. À 205 ms, l'hôte voit donc encore la personne 2 comme propriétaire et refuse la demande (205 1 PRENDRE REFUSE). Ce n'est qu'à 230 ms que l'objet est libéré, permettant au second essai de la personne 1 (arrivé à 245 ms) d'être accordé.
