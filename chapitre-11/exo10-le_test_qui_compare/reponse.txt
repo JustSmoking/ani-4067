@@ -1,0 +1,8 @@
+What varies:
+If the frame instant came from the real system clock, every run of the program would produce different timestamps because of OS scheduling jitter, background CPU load, frame render time differences, and the wall-clock start time. As a result, two runs could never match byte-for-byte, and any computation depending on predicted displayTime or velocity extrapolation would drift slightly between executions.
+
+The remedy:
+Instead of reading the system clock, the test uses a scripted deterministic clock where the frame period is computed strictly from hz (period = 1000000000 / hz ns, defaulting to 72 Hz when hz <= 1) and the instant of frame t is exactly t * period (so frame 1 is at p, frame 2 at 2p, etc.). Combined with scripted head poses driven by (x, y, z, k0, dk, vx), two consecutive runs are guaranteed to produce byte-for-byte identical output.
+
+The proof:
+To prove that two backends (such as the simulator and a real or reference backend) compute the same thing, feed the exact same scripted head trajectory and scripted clock timestamps into both backends (via DebugSetHead / DebugPushSample or a common replay harness) and capture the eye poses and instants produced for every frame. Diffing the two outputs byte-for-byte immediately proves equivalence when they match and pinpoints the exact frame, axis, or timestamp where they diverge when they do not.

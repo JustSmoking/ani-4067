@@ -2,8 +2,10 @@
 #include <string>
 
 int main() {
-    int K;
-    if (!(std::cin >> K)) return 0;
+    int K = 0;
+    if (!(std::cin >> K)) {
+        return 0;
+    }
 
     std::string dummy;
     std::getline(std::cin, dummy);
@@ -75,11 +77,9 @@ int main() {
         std::string valeur;
         for (std::size_t k = pos_q1 + 1; k < pos_q2; ++k) {
             if (manifeste[k] == '\\' && (k + 1 < pos_q2) && manifeste[k + 1] == '\\') {
-                valeur += '\\';
-                ++k; // Sauter le deuxième antislash
-            } else {
-                valeur += manifeste[k];
+                continue;
             }
+            valeur += manifeste[k];
         }
 
         if (valeur.empty()) {

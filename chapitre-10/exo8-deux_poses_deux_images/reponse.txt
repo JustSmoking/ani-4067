@@ -1,0 +1,10 @@
+Negligible:
+From resultat.txt, the mean position gap is 5 mm, the mean yaw gap is 770 thousandths of a degree (0.77 degrees), and the mean head speed is 70 deg/s. Although the mean angular gap stays below 1 degree, it is not negligible in VR: on frame 3 alone the yaw gap reaches 2200 thousandths of a degree (2.2 degrees) with a 13 mm shift. Without correction, a shift of over 2 degrees moves the entire image noticeably across the retina and causes visible swim or discomfort.
+
+Threshold:
+The yaw gap (in thousandths of a degree) equals speed (deg/s, which is identically thousandths of a degree per millisecond) multiplied by d (ms). With d = 11 ms, exceeding 1 degree (1000 thousandths of a degree) requires:
+v * 11 > 1000  =>  v > 1000 / 11 = 90.909... deg/s.
+Checking integers: 90 * 11 = 990 (under 1 degree), and 91 * 11 = 1001 (above 1 degree). Therefore, from 91 deg/s onward, the yaw gap exceeds 1 degree.
+
+What the compositor corrects:
+The headset compositor corrects the orientation (rotational/yaw) gap between the pose used to render the frame and the newest head pose sampled right before display (scanout). Using rotational reprojection (timewarp), it compares the render pose submitted with the projection layer against the end-of-frame head pose and warps the rendered image accordingly before displaying it. (Basic rotational timewarp does not correct the translational position gap; that requires positional reprojection with depth.)

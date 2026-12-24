@@ -1,0 +1,8 @@
+The neutral default:
+In the shared interface, every SEUL_A method (all 12 methods absent from the simulator) already has a neutral default implementation: for instance, GetVulkanRequirements returns empty requirements and true, and BindVulkan succeeds without doing anything. Because the interface always provides a safe, valid no-op body, an application written against the headset contract compiles and runs unchanged on the simulator without needing conditional checks or backend-specific branches.
+
+The test hooks:
+The two SEUL_B methods are DebugSetHead and DebugPushSample. They exist exclusively to drive automated tests on the simulator: DebugSetHead places the head directly at a scripted pose, and DebugPushSample injects a dated tracking sample without consulting the system clock. A real headset cannot offer them because its pose and timestamps come from physical optical/inertial sensors and the runtime's own hardware clock, which an application cannot overwrite deterministically.
+
+The image:
+Among the 12 SEUL_A methods, the ones dealing with the graphics card or headset images are GetVulkanRequirements, GetVulkanPhysicalDevice, BindVulkan, CreateHmdSwapchains, SubmitEyes, and GetVisibilityMask (along with display refresh-rate negotiation: GetDisplayRefreshRates, GetDisplayRefreshRate, RequestDisplayRefreshRate). The simulator does not need them because it does not bind to a physical headset's Vulkan/OpenXR swapchain pipeline, drive real HMD display panels, or warp eye textures for optical lenses; it simply mimics the session and pose contract without hardware image submission.

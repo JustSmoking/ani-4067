@@ -1,0 +1,8 @@
+The faulty path:
+The faulty path in the loop without the guard is C (frame 3 in NNCNVRN). When the views fail and the loop executes continue, it jumps past the End call at the bottom of the loop body. The frame remains open, so on frame 4 both Wait and Begin are refused (REFUS 2 in resultat.txt). Because Wait returned no state, frame 4 turns from N into V and fails to render, dropping IMAGES from 3 to 2.
+
+Why the destructor:
+In C++, the destructor of a stack-allocated guard object (GardeTrame) runs automatically every time its scope ends, regardless of the exit path: normal completion (N and V), continue (C), early return (R), or an exception. By making GardeTrame non-copyable (deleting the copy constructor and copy assignment operator), we guarantee it ends each begun frame once and never twice.
+
+The return:
+On frame 6 (R), the loop stops immediately and frame 7 is never processed in either version. Without the guard (SANS), the return skips End, so the session stops with an open frame (DEBUTS 5, FINS 4, OUVERTE OUI). With the guard (AVEC), destroying GardeTrame on exit from the iteration scope automatically calls End, leaving the session cleanly closed (DEBUTS 6, FINS 6, OUVERTE NON).

@@ -1,0 +1,8 @@
+What the simulator says:
+The simulator reports structural frame-lifecycle errors and missing eye swapchains. Specifically, it flags any application that does not call EndFrame unconditionally (JAMAIS giving FIGE on app 2, SI_RENDU giving NE_REPART_PAS on app 3) and any application missing a left or right eye swapchain in the projection layer (d = 0 giving OEIL_NOIR_D on app 4). It can report these because it directly tracks Begin/EndFrame call order and checks that both eye pointers are present.
+
+What it keeps quiet:
+The simulator stays silent on semantic timing and pose errors: passing the current instant instead of the predicted displayTime (TREMBLE on app 5), submitting a freshly re-read pose instead of the render pose (DE_TRAVERS on app 6), and passing the wrong reference space (DECALE on app 6). Because a desktop simulator does not reproject images against a moving physical headset, these mistakes leave the rendered frame visually unchanged on a monitor, producing MUETTES 2. (Application 1 is not counted as silent because it has no symptom.)
+
+Stricter:
+A simulator must be stricter than a real headset and validate invariants explicitly because mistakes that are invisible on a desktop become severe defects and motion sickness on real hardware. For example, in resultat.txt, application 6 (TOUJOURS 1 1 P F L) suffers two simultaneous headset symptoms (DE_TRAVERS and DECALE), yet the simulator reports 6 SIMULATEUR MUET and gives the developer no warning before testing on a headset.

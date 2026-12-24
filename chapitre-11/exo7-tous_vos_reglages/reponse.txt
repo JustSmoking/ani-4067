@@ -1,0 +1,8 @@
+The phantom setting:
+Anyone who sets depthZeroToOne believes they are configuring the depth convention used by the XR module (for example switching between [0, 1] and [-1, 1] depth range). In reality, depthZeroToOne is only DECLARED and never read (LIT), written (ECRIT), or populated from environment overrides: changing its value has zero effect anywhere in the code and silently misleads whoever configures it.
+
+The hidden read:
+If a menu writes to the openXrLoaderPath field while a backend calls getenv("NK_XR_OPENXR_LOADER") directly, the menu setting is completely bypassed. Even though the field exists and receives values from the configuration or environment override layer, the hidden GETENV call ignores whatever the user selected in the menu (and takes precedence over both ENV and field writes), leaving the user unable to control the loader path through the UI.
+
+The menu:
+Out of 9 settings in the survey, 5 are classified as MENU (renderScale, halfRate, submitDepthLayer, listExtensions, and displayHz) and could be exposed to a user wearing the headset. For the other 4: remove or wire up the phantom setting (depthZeroToOne); replace direct GETENV calls (openXrLoaderPath and shotFrame) so they read exclusively through the settings struct field populated by NkXrApplyEnvOverrides; and decide whether syncCopyDiagnostic (CONSTANTE) should remain an internal read-only flag or become writable via ECRIT/ENV.
