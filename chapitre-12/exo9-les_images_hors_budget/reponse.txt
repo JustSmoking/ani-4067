@@ -1,0 +1,8 @@
+The mean:
+A report giving only the mean (MOYENNE 10650) would have concluded that the run comfortably fits inside the 11100 microsecond budget (90 Hz), with 450 microseconds of headroom to spare. That average completely hides the problem: 6 frames out of 24 (POUR_MILLE 250, one quarter of the run) exceeded the budget, peaking at MAX 14800 microseconds.
+
+Spread or grouped:
+The slow frames are mostly grouped in a single burst rather than evenly spread: SERIE 5 DEBUT 15 shows five consecutive frames over budget (frames 15 through 19: 12400, 13900, 14800, 12100, and 11600), with only one isolated late frame at frame 24 (11200). Meanwhile, the median is 10050 and 20 of 24 frames fall between 8000 and 12000 microseconds in the histogram.
+
+A possible cause:
+A tight five-frame spike like frames 15–19 typically corresponds to a transient event during the run rather than a constant scene bottleneck: for example, shader compilation, loading/uploading a new texture or mesh, a garbage-collection pause, a sudden camera turn bringing expensive geometry into view, or a brief OS/background process scheduling spike.

@@ -1,0 +1,8 @@
+First measurement:
+In vsync_active, the median frame interval is 16666 microseconds (CADENCE 60), which exceeds the 11111 microsecond budget, yet both GPU (2100) and CPU (2600) are very small (well under half the budget). The verdict is ATTENTE: the program is not slow, it is simply waiting for vertical synchronization (a 60 Hz display refresh cap).
+
+Second measurement:
+In vsync_coupee, GPU (2100) and CPU (2600) remain identical to the first run, while the frame interval collapses to 2750 microseconds (CADENCE 363, verdict DANS_LE_BUDGET). This confirms that the 60 FPS ceiling in the first run came entirely from VSync waiting, not from GPU or CPU work. (By contrast, scene_lourde has GPU 9800 and CPU 3000, verdict CARTE, which is genuinely GPU-bound.)
+
+The hasty optimiser:
+From the first series alone, a hasty optimiser looking only at CADENCE 60 (under 90 Hz) would conclude the scene is too heavy and start optimizing shaders, meshes, or CPU loops. Nothing would have changed: even cutting GPU or CPU time in half would still leave the frame waiting until the next 16.666 ms VSync tick, keeping the frame rate stuck at 60 FPS.

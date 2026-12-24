@@ -1,0 +1,14 @@
+The ranking:
+From resultat.txt, the stages ranked by cost (baseline 6120 minus measured time with stage off) are:
+1. post_traitement: 1140
+2. ombres: 410
+3. textures: 230
+4. brouillard: 30
+5. instanciation: -1220
+Together they sum to TOTAL 590, leaving RESTE 5530 as the base cost of rendering the scene without any of those five toggles.
+
+The surprise:
+The surprise is instanciation at -1220: disabling instancing raises the frame time from 6120 to 7340 (a negative cost of -1220). Instancing is an optimization rather than an expense — turning it off forces the application to submit many individual draw calls instead of batched ones, so keeping it enabled saves 1220 units per frame.
+
+What depends on pixels:
+If the resolution went up, post_traitement (1140) would grow the most (along with brouillard to a smaller extent, depending on how fog is shaded) because post-processing passes read and write full-screen buffers pixel by pixel for every eye: doubling the pixel count directly doubles the shader and memory-bandwidth work. By contrast, instancing overhead is primarily CPU/draw-call bound rather than pixel bound.
